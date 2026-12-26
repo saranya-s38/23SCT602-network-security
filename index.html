@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>23SCT602 – Network Security | B.E. CSE (Cyber Security)</title>
+  <style>
+    :root { --primary:#1b365d; --accent:#0f766e; --bg:#f8fafc; --card:#ffffff; --text:#1e293b; --muted:#475569; --border:#cbd5e1; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.6; }
+    header { background:var(--primary); color:#fff; padding:2rem 1rem; border-bottom:4px solid var(--accent); }
+    .container { max-width:980px; margin:0 auto; padding:0 1rem; }
+    .header-top { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem; }
+    .lang-btn { background:#fff; color:var(--primary); text-decoration:none; padding:0.45rem 0.9rem; border-radius:6px; font-weight:600; font-size:0.9rem; }
+    .lang-btn:hover { background:#e2e8f0; }
+    header h1 { font-size:1.75rem; margin-top:0.5rem; }
+    header p { color:#cbd5e1; margin-top:0.25rem; }
+    nav { background:#fff; border-bottom:1px solid var(--border); position:sticky; top:0; z-index:10; }
+    nav ul { list-style:none; display:flex; flex-wrap:wrap; gap:1.25rem; padding:0.75rem 0; }
+    nav a { text-decoration:none; color:var(--primary); font-weight:600; font-size:0.95rem; }
+    nav a:hover { color:var(--accent); text-decoration:underline; }
+    main { padding:2rem 0; }
+    section { background:var(--card); border:1px solid var(--border); border-radius:8px; padding:1.5rem; margin-bottom:1.5rem; }
+    h2 { color:var(--primary); font-size:1.3rem; margin-bottom:0.9rem; padding-bottom:0.4rem; border-bottom:2px solid #e2e8f0; }
+    h3 { font-size:1.05rem; color:var(--accent); margin:1rem 0 0.4rem; }
+    p { margin-bottom:0.75rem; }
+    .meta-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:0.75rem; margin:1rem 0; }
+    .meta-box { background:#f1f5f9; padding:0.75rem; border-radius:6px; border-left:3px solid var(--accent); font-size:0.9rem; }
+    .meta-box strong { display:block; color:var(--primary); }
+    table { width:100%; border-collapse:collapse; margin-top:0.75rem; font-size:0.92rem; }
+    th, td { border:1px solid var(--border); padding:0.6rem 0.75rem; text-align:left; vertical-align:top; }
+    th { background:#f1f5f9; color:var(--primary); }
+    .table-wrap { overflow-x:auto; }
+    ul.clean-list { margin-left:1.25rem; margin-bottom:0.75rem; }
+    ul.clean-list li { margin-bottom:0.4rem; }
+    .notice { background:#fffbeb; border-left:4px solid #d97706; padding:0.85rem 1rem; border-radius:4px; font-size:0.92rem; margin-top:0.75rem; }
+    .badge { display:inline-block; background:#e0f2fe; color:#0369a1; padding:0.15rem 0.5rem; border-radius:4px; font-size:0.82rem; font-weight:600; }
+    footer { text-align:center; padding:1.5rem 1rem; color:var(--muted); font-size:0.88rem; border-top:1px solid var(--border); }
+  </style>
+</head>
+<body>
+<header>
+  <div class="container">
+    <div class="header-top">
+      <span style="font-size:0.9rem;letter-spacing:0.5px;">DEPARTMENT OF B.E. CSE (CYBER SECURITY) • VI SEMESTER (2026–2027)</span>
+      <a class="lang-btn" href="tamil.html">தமிழ் பதிப்பு (Tamil)</a>
+    </div>
+    <h1>23SCT602 – Network Security</h1>
+    <p>Course Portal for Students &amp; Parents • Outcome-Based Education (OBE) Aligned</p>
+  </div>
+</header>
+<nav>
+  <div class="container">
+    <ul>
+      <li><a href="#overview">Overview</a></li>
+      <li><a href="#outcomes">Outcomes</a></li>
+      <li><a href="#schedule">Weekly Schedule</a></li>
+      <li><a href="#resources">Resources</a></li>
+      <li><a href="#assessment">Assessment</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+<main class="container">
+  <section id="overview">
+    <h2>1. Course Overview</h2>
+    <p>Welcome to <strong>23SCT602 – Network Security</strong>. This core course builds essential knowledge of networking security services and mechanisms, authentication protocols, Certificate Authorities, security standards, Intrusion Detection Systems (Snort, syslog/SPLUNK, DNSSEC), network attack prevention (buffer overflows, DoS, hijacking, ARP/MITM), and IP and web security protocols (Firewalls, VPNs, PGP, S/MIME, IPsec, IKE, SSL/TLS, SET).</p>
+    <p><em>Note for Students &amp; Parents:</em> This portal lists every week's topics, exam milestones, and free study resources in advance. Bilingual English–Tamil concept notes and an interactive packet/IDS lab are linked below to support strong conceptual clarity.</p>
+    <div class="meta-grid">
+      <div class="meta-box"><strong>Course Code</strong>23SCT602 (Major / Higher)</div>
+      <div class="meta-box"><strong>Credits &amp; L:T:P</strong>3 Credits (3 : 0 : 0)</div>
+      <div class="meta-box"><strong>Contact Hours</strong>45 Hours (Mod I: 22h, Mod II: 23h)</div>
+      <div class="meta-box"><strong>Maximum Marks</strong>100 (CIA: 40 | End-Sem: 60)</div>
+    </div>
+    <p style="font-size:0.92rem;color:var(--muted);"><strong>Pre-requisite:</strong> Computer Networks and Attacks</p>
+  </section>
+  <section id="outcomes">
+    <h2>2. Course Outcomes (Bloom's Taxonomy)</h2>
+    <p>At the end of this course, students will be able to:</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>CO</th><th>Outcome Statement</th><th>Cognitive Level</th></tr></thead>
+        <tbody>
+          <tr><td><strong>CO1</strong></td><td>Identify the key concepts of network security and access control mechanisms.</td><td><span class="badge">K3 – Apply</span></td></tr>
+          <tr><td><strong>CO2</strong></td><td>Develop proficiency in security protocol standards and various Authentication measures.</td><td><span class="badge">K3 – Apply</span></td></tr>
+          <tr><td><strong>CO3</strong></td><td>Experiment various network security attacks and provide countermeasures against security threats.</td><td><span class="badge">K3 – Apply</span></td></tr>
+          <tr><td><strong>CO4</strong></td><td>Apply network security tools and cryptographic protocols to design secure communication systems and detect intrusions in real-time network environments.</td><td><span class="badge">K3 – Apply</span></td></tr>
+          <tr><td><strong>CO5*</strong></td><td>Evaluate modern encrypted-traffic and AI-assisted network defense architectures for accuracy, latency, privacy, and operational risk. <em>(Proposed for BoS ratification)</em></td><td><span class="badge">K5 – Evaluate</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+  <section id="schedule">
+    <h2>3. Weekly Delivery Schedule (15 Weeks | 45 Hours)</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Week</th><th>Module &amp; Topics Covered</th><th>CO</th><th>Milestone / Activity</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>Mod I: Fundamentals of Network Security – Security Services (CIA, Non-repudiation, Access Control, Availability) &amp; Mechanisms</td><td>CO1</td><td>Tamil Concept Glossary</td></tr>
+          <tr><td>2</td><td>Mod I: Security Attacks (Interruption, Interception, Modification, Fabrication) &amp; Authentication Overview</td><td>CO1</td><td>Exit Ticket #1</td></tr>
+          <tr><td>3</td><td>Mod I: Authentication Protocols, Key Establishment, Key Exchange &amp; Mediated Key Exchange</td><td>CO2</td><td>Exit Ticket #2 + Protocol Trace</td></tr>
+          <tr><td>4</td><td>Mod I: User &amp; Password-Based Authentication, Password Security, CA, Key Management, Digital Signatures &amp; Certificates</td><td>CO2</td><td>Assignment 1 Issued</td></tr>
+          <tr><td>5</td><td>Mod I: Protocol Standards &amp; Intrusion Detection System (Snort, Signature &amp; Anomaly-Based Detection)</td><td>CO2</td><td>Interactive IDS Lab (simulation.html)</td></tr>
+          <tr><td>6</td><td>Mod I: Honeypots &amp; Honeynets, Network Log Management (syslog / SPLUNK), RBAC Role Mining</td><td>CO2</td><td>Exit Ticket #3 + Log Demo</td></tr>
+          <tr><td>7</td><td>Mod I: DNS-Dig Tool, DNSSEC-DS &amp; NSEC Records, Module I Consolidation</td><td>CO1–CO2</td><td><strong>CCET / CIA Test 1 (Module I)</strong></td></tr>
+          <tr><td>8</td><td>Mod I/II: Module I Recap &amp; Mod II Intro – Buffer Overflow Attacks &amp; Format String Vulnerabilities</td><td>CO2–CO3</td><td>CIA 1 Feedback &amp; Teaching Case Q1–Q2</td></tr>
+          <tr><td>9</td><td>Mod II: Denial-of-Service (DoS) Attacks, Hijacking Exploits &amp; Defenses, Worms, Viruses, Spyware, Phishing, Botnets</td><td>CO3</td><td>Exit Ticket #4 + Rate Lab</td></tr>
+          <tr><td>10</td><td>Mod II: TCP Session Hijacking, ARP Attacks, Route Table Modification, UDP Hijacking &amp; MITM Attacks</td><td>CO3</td><td>Live ARP/TCP Walkthrough</td></tr>
+          <tr><td>11</td><td>Mod II: Network Defense Tools – Firewalls, VPNs, Intrusion Detection &amp; Filters; Email Privacy (PGP &amp; S/MIME)</td><td>CO4</td><td>Assignment 2 Issued</td></tr>
+          <tr><td>12</td><td>Mod II: Network Security Protocols in Practice – Introduction to Wireshark, SSL &amp; TLS</td><td>CO4</td><td>Wireshark Packet Case Study</td></tr>
+          <tr><td>13</td><td>Mod II: IPsec &amp; IKE, DNS Security in Practice, Secure Electronic Transaction (SET)</td><td>CO4</td><td>Exit Ticket #5 + Gamified Quiz</td></tr>
+          <tr><td>14</td><td>Mod II: Real-Time Encrypted Traffic &amp; Lightweight Edge Defense Evaluation</td><td>CO4–CO5*</td><td><strong>CCET / CIA Test 2 (Module II)</strong></td></tr>
+          <tr><td>15</td><td>Mod II: End-to-End Secure Architecture Integration &amp; End-Semester Revision</td><td>CO1–CO5*</td><td>Bilingual Revision Clinic</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+  <section id="resources">
+    <h2>4. Learning Resources</h2>
+    <h3>Prescribed Textbooks</h3>
+    <ul class="clean-list">
+      <li><strong>T1:</strong> William Stallings, <em>Cryptography and Network Security: Principles and Practice</em>, 9th Edition, Pearson, 2024.</li>
+      <li><strong>T2:</strong> William Stallings, <em>Network Security Essentials: Applications and Standards</em>, 6th Edition, Pearson, 2022.</li>
+      <li><strong>T3:</strong> Charlie Kaufman, Radia Perlman, Mike Speciner &amp; Ray Perlner, <em>Network Security: Private Communications in a Public World</em>, 3rd Edition, Pearson, February 2024.</li>
+    </ul>
+    <h3>Reference Books</h3>
+    <ul class="clean-list">
+      <li><strong>R1:</strong> William Stallings, <em>Cryptography and Network Security: Principles and Practice</em>, 8th Edition, Pearson, 2022.</li>
+      <li><strong>R2:</strong> Andrew Hoffman, <em>Web Application Security: Exploitation and Countermeasures for Modern Web Applications</em>, 1st Edition, O'Reilly Media, 2020.</li>
+    </ul>
+    <h3>Web References &amp; Interactive Aids</h3>
+    <ul class="clean-list">
+      <li><a href="https://www.nist.gov/itl/applied-cybersecurity/nice/resources/online-learning-content" target="_blank" rel="noopener">NIST NICE: Online Cybersecurity Learning Content</a></li>
+      <li><a href="https://www.ibm.com/topics/network-security" target="_blank" rel="noopener">IBM Topics: Network Security Essentials</a></li>
+      <li><a href="tamil.html">Bilingual Concept Guide (தமிழ் – English Notes on IDS, Snort &amp; Defense Filters)</a></li>
+      <li><a href="simulation.html">Interactive Virtual Lab: Packet Defense, Snort IDS &amp; Rate Anomaly Explorer</a></li>
+    </ul>
+  </section>
+  <section id="assessment">
+    <h2>5. Assessment Plan &amp; Academic Policies</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Component</th><th>Weightage</th><th>Evaluation Focus</th></tr></thead>
+        <tbody>
+          <tr><td>Continuous Internal Assessment (CCET / CIA 1 &amp; CIA 2)</td><td>25 Marks</td><td>Module I &amp; Module II written tests mapped to CO1–CO4 (and CO5*)</td></tr>
+          <tr><td>Assignments, Case Analysis &amp; In-Class Quizzes</td><td>15 Marks</td><td>AI-resilient applied tasks, packet/rule traces &amp; spot oral verification</td></tr>
+          <tr><td>End-Semester University Examination</td><td>60 Marks</td><td>Comprehensive 3-hour examination covering Modules I &amp; II</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="notice"><strong>Mandatory Attendance &amp; Responsible AI Policy:</strong> A minimum of <strong>75% attendance</strong> is compulsory for End-Semester Exam eligibility. Attendance status is monitored weekly via our automated tracker. Students may use AI tools for concept explanation and self-study, provided all usage is disclosed and submitted work is defended during oral/class checks.</div>
+  </section>
+  <section id="contact">
+    <h2>6. Course Coordinator &amp; Contact Information</h2>
+    <ul class="clean-list">
+      <li><strong>Course Coordinator:</strong> S Saranya (Assistant Professor), 23SCT602 (Department of B.E. CSE – Cyber Security)</li>
+      <li><strong>Office Location:</strong> Faculty Room, CSE – Cyber Security Block</li>
+      <li><strong>Student Doubt-Clearing Hours:</strong> Monday &amp; Wednesday, 3:30 PM – 4:45 PM (English &amp; Tamil welcome)</li>
+      <li><strong>Official Repository:</strong> <a href="https://github.com/saranya-s38/23SCT602-network-security" target="_blank" rel="noopener">github.com/saranya-s38/23SCT602-network-security</a></li>
+    </ul>
+  </section>
+</main>
+<footer>
+  <div class="container">23SCT602 – Network Security • Department of B.E. CSE (Cyber Security) • Academic Year 2026–2027<br>Published as part of the AI-Enabled Smart Course Transformation Portfolio.</div>
+</footer>
+</body>
+</html>

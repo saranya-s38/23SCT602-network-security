@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Packet Defense &amp; IDS Explorer | 23SCT602</title>
+  <style>
+    :root { --primary:#1b365d; --accent:#0f766e; --bg:#f8fafc; --card:#fff; --text:#1e293b; --muted:#475569; --border:#cbd5e1; --danger:#b91c1c; --warn:#b45309; --ok:#047857; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.6; }
+    header { background:var(--primary); color:#fff; padding:1.5rem 1rem; border-bottom:4px solid var(--accent); }
+    .container { max-width:980px; margin:0 auto; padding:0 1rem; }
+    .header-top { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.75rem; }
+    .nav-btn { background:#fff; color:var(--primary); text-decoration:none; padding:0.4rem 0.85rem; border-radius:6px; font-weight:600; font-size:0.88rem; }
+    .nav-btn:hover { background:#e2e8f0; }
+    header h1 { font-size:1.5rem; margin-top:0.5rem; }
+    header p { color:#cbd5e1; font-size:0.92rem; }
+    main { padding:1.5rem 0 2.5rem; }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:8px; padding:1.25rem; margin-bottom:1.25rem; }
+    h2 { color:var(--primary); font-size:1.15rem; margin-bottom:0.75rem; border-bottom:2px solid #e2e8f0; padding-bottom:0.35rem; }
+    .goal-box { background:#f0fdfa; border-left:4px solid var(--accent); padding:0.85rem 1rem; border-radius:4px; font-size:0.92rem; }
+    .tamil-hint { color:var(--muted); font-size:0.88rem; margin-top:0.35rem; }
+    .controls { display:flex; flex-wrap:wrap; gap:0.5rem; margin-bottom:1rem; }
+    button { background:#e2e8f0; color:var(--text); border:1px solid var(--border); padding:0.5rem 0.85rem; border-radius:6px; font-weight:600; font-size:0.88rem; cursor:pointer; }
+    button:hover { background:#cbd5e1; }
+    button.active { background:var(--accent); color:#fff; border-color:var(--accent); }
+    .workspace { display:grid; grid-template-columns:repeat(auto-fit,minmax(270px,1fr)); gap:1.25rem; align-items:start; }
+    .field-grid { display:grid; grid-template-columns:1fr 1fr; gap:0.6rem; margin-top:0.5rem; }
+    label { font-size:0.82rem; font-weight:600; color:var(--muted); display:block; }
+    input, select { width:100%; padding:0.4rem 0.5rem; border:1px solid var(--border); border-radius:5px; font-size:0.9rem; margin-top:0.2rem; }
+    .grid-3x3 { display:grid; grid-template-columns:repeat(3,74px); gap:6px; margin:0.65rem 0; }
+    .rate-cell { width:74px; height:60px; border:2px solid var(--border); border-radius:6px; background:#f1f5f9; display:flex; flex-direction:column; align-items:center; justify-content:center; font-size:0.72rem; color:var(--muted); }
+    .rate-cell.center { border:3px solid #d97706; background:#fef3c7; }
+    .rate-cell input { width:56px; text-align:center; font-weight:700; margin-top:2px; padding:2px; }
+    .verdict-box { padding:0.9rem; border-radius:6px; border:2px solid var(--border); background:#f8fafc; margin-top:0.5rem; }
+    .verdict-badge { display:inline-block; padding:0.25rem 0.65rem; border-radius:4px; font-weight:700; font-size:0.92rem; color:#fff; margin-bottom:0.45rem; }
+    .badge-drop { background:var(--danger); }
+    .badge-alert { background:var(--warn); }
+    .badge-allow { background:var(--ok); }
+    .step-box { background:#f1f5f9; padding:0.9rem 1rem; border-radius:6px; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:0.86rem; white-space:pre-wrap; margin-top:0.85rem; }
+    .insight { margin-top:0.85rem; padding:0.85rem 1rem; background:#fffbeb; border-left:4px solid #d97706; border-radius:4px; font-size:0.92rem; }
+    footer { text-align:center; padding:1.25rem; color:var(--muted); font-size:0.85rem; border-top:1px solid var(--border); }
+  </style>
+</head>
+<body>
+<header>
+  <div class="container">
+    <div class="header-top">
+      <span style="font-size:0.88rem;">23SCT602 – NETWORK SECURITY • CO1 / CO3 / CO4 INTERACTIVE LAB</span>
+      <a class="nav-btn" href="index.html">← Back to Course Portal</a>
+    </div>
+    <h1>Packet Defense, Snort IDS &amp; Rate Anomaly Explorer (பிணையப் பாதுகாப்பு ஆய்வகம்)</h1>
+    <p>Inspect packet headers and 9-interval traffic rates (pkts/sec), or test security defenses step-by-step on realistic attack scenarios.</p>
+  </div>
+</header>
+<main class="container">
+  <section class="card">
+    <div class="goal-box">
+      <strong>Learning Goal (CO1, CO3, CO4 – K3 Apply):</strong> Observe how <em>Stateless Firewall Rules</em>, <em>Snort Signatures</em>, <em>Mean vs. Median Rate Anomaly Detection</em>, and <em>DNSSEC/TLS Checks</em> inspect live traffic windows and separate attacks from normal bursts.
+      <div class="tamil-hint"><strong>தமிழ் குறிப்பு:</strong> ஒவ்வொரு தாக்குதல் சூழலிலும் பாக்கெட் விவரங்கள் மற்றும் 9 வினாடி வேகப் பட்டியல் எவ்வாறு ஃபயர்வால் மற்றும் Snort IDS-ஆல் ஆராயப்படுகின்றன என்பதைக் காண்க.</div>
+    </div>
+  </section>
+  <section class="card">
+    <h2>Step 1: Choose a Classroom Attack Scenario (or Edit Fields Below)</h2>
+    <div class="controls">
+      <button type="button" onclick="loadPreset('syn')">1. SYN Flood Burst (DoS Spike)</button>
+      <button type="button" onclick="loadPreset('arp')">2. ARP Spoofing / MITM Probe</button>
+      <button type="button" onclick="loadPreset('dns')">3. Unverified DNS / NSEC Anomaly</button>
+      <button type="button" onclick="loadPreset('normal')">4. Normal HTTPS Web Traffic</button>
+    </div>
+    <h2>Step 2: Select Network Defense Mechanism</h2>
+    <div class="controls" id="defenseButtons">
+      <button type="button" class="active" data-mode="rate" onclick="selectMode('rate')">Mean vs. Median Rate Detector</button>
+      <button type="button" data-mode="snort" onclick="selectMode('snort')">Snort Signature IDS Rule</button>
+      <button type="button" data-mode="firewall" onclick="selectMode('firewall')">Stateless Firewall ACL</button>
+      <button type="button" data-mode="dnssec" onclick="selectMode('dnssec')">DNSSEC / TLS Trust Check</button>
+    </div>
+    <div class="workspace">
+      <div>
+        <strong>Captured Packet Metadata</strong>
+        <div class="field-grid">
+          <div><label>Protocol</label><select id="proto" onchange="evaluate()"><option value="TCP">TCP</option><option value="UDP">UDP</option><option value="ARP">ARP</option><option value="DNS">DNS (UDP/53)</option></select></div>
+          <div><label>Dst Port</label><input id="dport" type="number" min="0" max="65535" value="80" oninput="evaluate()"></div>
+          <div><label>TCP Flag / Op</label><select id="flags" onchange="evaluate()"><option value="SYN">SYN</option><option value="ACK">ACK</option><option value="ARP-REPLY">ARP-REPLY (Gratuitous)</option><option value="QUERY">DNS-QUERY</option></select></div>
+          <div><label>Payload / Signature Note</label><input id="payload" type="text" value="GET / HTTP/1.1" oninput="evaluate()"></div>
+          <div><label>DNSSEC DS Valid?</label><select id="dsValid" onchange="evaluate()"><option value="yes">Yes (Signed)</option><option value="no">No (Missing/Mismatch)</option></select></div>
+          <div><label>ARP IP-MAC Match?</label><select id="arpMatch" onchange="evaluate()"><option value="yes">Yes (Trusted)</option><option value="no">No (MAC Changed!)</option></select></div>
+        </div>
+      </div>
+      <div>
+        <strong>9-Second SYN/Packet Rate Window (pkts/sec)</strong>
+        <p style="font-size:0.83rem;color:var(--muted);">Amber box marks the current 5th-second burst slot.</p>
+        <div class="grid-3x3" id="rateGrid"></div>
+      </div>
+      <div>
+        <strong>Defense Decision</strong>
+        <div class="verdict-box" id="verdictBox"></div>
+      </div>
+    </div>
+    <div class="step-box" id="traceSteps"></div>
+    <div class="insight" id="pedagogyNote"></div>
+  </section>
+</main>
+<footer>23SCT602 – Network Security • Interactive Learning Resource (Part 8) • Department of B.E. CSE (Cyber Security)</footer>
+<script>
+  const presets = {
+    syn: { proto:'TCP', dport:80, flags:'SYN', payload:'half-open-syn-flood', dsValid:'yes', arpMatch:'yes', rates:[15,16,14,15,240,17,15,16,15] },
+    arp: { proto:'ARP', dport:0, flags:'ARP-REPLY', payload:'is-at 192.168.1.1 -> aa:bb:cc:dd:ee:ff', dsValid:'yes', arpMatch:'no', rates:[12,13,12,14,18,13,12,11,13] },
+    dns: { proto:'DNS', dport:53, flags:'QUERY', payload:'cmd=exfil.suspicious-c2.example', dsValid:'no', arpMatch:'yes', rates:[10,11,10,12,48,11,10,10,12] },
+    normal: { proto:'TCP', dport:443, flags:'ACK', payload:'TLSv1.3 Application Data', dsValid:'yes', arpMatch:'yes', rates:[18,20,19,21,22,19,20,18,21] }
+  };
+  let rates = [...presets.syn.rates];
+  let currentMode = 'rate';
+  function renderRateGrid() {
+    const grid = document.getElementById('rateGrid'); grid.innerHTML = '';
+    rates.forEach((val, idx) => {
+      const cell = document.createElement('div');
+      cell.className = 'rate-cell' + (idx === 4 ? ' center' : '');
+      const lbl = document.createElement('span'); lbl.textContent = `t${idx+1}`;
+      const inp = document.createElement('input'); inp.type='number'; inp.min=0; inp.max=999; inp.value=val;
+      inp.setAttribute('aria-label', `Interval ${idx+1} rate`);
+      inp.addEventListener('input', (e) => { let v = parseInt(e.target.value,10); if(isNaN(v)||v<0) v=0; rates[idx]=v; evaluate(); });
+      cell.appendChild(lbl); cell.appendChild(inp); grid.appendChild(cell);
+    });
+  }
+  function loadPreset(name) {
+    const p = presets[name];
+    document.getElementById('proto').value = p.proto;
+    document.getElementById('dport').value = p.dport;
+    document.getElementById('flags').value = p.flags;
+    document.getElementById('payload').value = p.payload;
+    document.getElementById('dsValid').value = p.dsValid;
+    document.getElementById('arpMatch').value = p.arpMatch;
+    rates = [...p.rates]; renderRateGrid(); evaluate();
+  }
+  function selectMode(mode) {
+    currentMode = mode;
+    document.querySelectorAll('#defenseButtons button').forEach(btn => btn.classList.toggle('active', btn.dataset.mode === mode));
+    evaluate();
+  }
+  function evaluate() {
+    const proto = document.getElementById('proto').value;
+    const dport = parseInt(document.getElementById('dport').value,10)||0;
+    const flags = document.getElementById('flags').value;
+    const payload = document.getElementById('payload').value;
+    const dsValid = document.getElementById('dsValid').value;
+    const arpMatch = document.getElementById('arpMatch').value;
+    let badgeClass='badge-allow', verdict='ALLOW', summary='', steps='', note='';
+    if (currentMode === 'rate') {
+      const sum = rates.reduce((a,b)=>a+b,0), mean = sum/9, meanRound = Math.round(mean);
+      const sorted = [...rates].sort((a,b)=>a-b), median = sorted[4], spike = rates[4];
+      const anomaly = spike > median*3 || meanRound > 35;
+      badgeClass = anomaly ? 'badge-alert' : 'badge-allow';
+      verdict = anomaly ? 'ALERT: RATE ANOMALY' : 'ALLOW: NORMAL BASELINE';
+      summary = `Mean = <strong>${mean.toFixed(2)} (${meanRound})</strong> pkts/s | Median Baseline = <strong>${median}</strong> pkts/s`;
+      steps = `Step 1 (Sum 9 intervals): ${rates.join(' + ')} = ${sum}\nStep 2 (Mean Rate):       ${sum} / 9 = ${mean.toFixed(2)} (rounded: ${meanRound})\nStep 3 (Sort Ascending):  ${sorted.map((v,i)=>i===4?'['+v+']':v).join(', ')}\nStep 4 (Median Baseline): ${median} pkts/s (robust against 240/255 spikes)\nStep 5 (Rule Check):      Current slot (${spike}) > 3 × Median (${median*3}) => ${anomaly ? 'TRIGGER RATE LIMIT' : 'WITHIN NORMAL RANGE'}`;
+      note = `<strong>Faculty Takeaway:</strong> A single 240+ spike pulls the <em>Mean</em> up sharply, whereas the <em>Median</em> preserves the true normal traffic baseline! (ஒரே ஒரு தாக்குதல் உச்சம் சராசரியை உயர்த்தும்; இடைநிலை உண்மையான அடிப்படை வேகத்தைக் காக்கும்.)`;
+    } else if (currentMode === 'snort') {
+      const isSynFlood = proto==='TCP' && flags==='SYN' && rates[4]>=100;
+      const isSuspiciousDns = proto==='DNS' && /exfil|c2|cmd=/i.test(payload);
+      const isArpSpoof = proto==='ARP' && arpMatch==='no';
+      if (isSynFlood) {
+        badgeClass='badge-alert'; verdict='SNORT ALERT (SID:100001)'; summary='Matched TCP SYN Flood signature &amp; threshold.';
+        steps=`Rule: alert tcp any any -> $HOME_NET ${dport} (msg:"SYN Flood Burst"; flags:S; threshold:type threshold, track by_src, count 100, seconds 1; sid:100001; rev:1;)\nMatched: proto=${proto}, flags=${flags}, burst=${rates[4]} >= 100.`;
+      } else if (isSuspiciousDns) {
+        badgeClass='badge-alert'; verdict='SNORT ALERT (SID:100002)'; summary='Matched suspicious DNS exfiltration payload pattern.';
+        steps=`Rule: alert udp any any -> any 53 (msg:"Suspicious DNS C2 Query"; content:"cmd="; nocase; sid:100002; rev:1;)\nMatched payload: "${payload}"`;
+      } else if (isArpSpoof) {
+        badgeClass='badge-alert'; verdict='ARPWATCH / IDS ALERT (SID:100003)'; summary='Detected gratuitous ARP MAC-binding flip (MITM risk).';
+        steps=`Pre-processor: arpspoof_detect -> IP-MAC binding mismatch detected (${payload}).`;
+      } else {
+        badgeClass='badge-allow'; verdict='NO SNORT ALERT'; summary='Packet did not trigger loaded Snort signatures.';
+        steps=`Inspected: proto=${proto}, dport=${dport}, flags=${flags}, payload="${payload}".\nNote: Signature IDS misses encrypted (TLS 1.3) or unseen zero-day payloads.`;
+      }
+      note = `<strong>Faculty Takeaway:</strong> Signature Snort rules match known flags and payloads fast, but fail on encrypted or unseen traffic—requiring Anomaly IDS and log correlation (syslog/SPLUNK).`;
+    } else if (currentMode === 'firewall') {
+      const allowedPorts = [80,443,53], portAllowed = proto==='ARP' ? false : allowedPorts.includes(dport);
+      if (proto==='ARP') {
+        badgeClass='badge-alert'; verdict='L2 SWITCH / DAI CHECK'; summary='Layer-3 stateless IP firewall does not inspect L2 ARP!';
+        steps=`Stateless IP ACL operates at Layer 3/4. ARP runs at Layer 2 -> Requires Dynamic ARP Inspection (DAI).`;
+      } else if (!portAllowed) {
+        badgeClass='badge-drop'; verdict='DROP (DEFAULT DENY)'; summary=`Port ${dport} is not in permitted web/DNS ACL.`;
+        steps=`ACL: permit tcp 443; permit tcp 80; permit udp 53; deny ip any any -> DROPPED port ${dport}.`;
+      } else if (flags==='SYN' && rates[4]>=100) {
+        badgeClass='badge-allow'; verdict='ALLOW (BYPASSES STATELESS ACL!)'; summary=`Port ${dport} is open—stateless firewall lets SYN flood through!`;
+        steps=`ACL Check: ${proto} port ${dport} matches PERMIT rule.\nLimitation: Stateless filter cannot stop floods targeting open ports (80/443).`;
+      } else {
+        badgeClass='badge-allow'; verdict='ALLOW (ACL PERMIT)'; summary=`Permitted ${proto} traffic to port ${dport}.`;
+        steps=`Matched permit rule for ${proto} dport=${dport}.`;
+      }
+      note = `<strong>Faculty Takeaway:</strong> Stateless firewalls inspect single packets against ACL rules—they allow port 80/443 floods and cannot block Layer-2 ARP spoofing.`;
+    } else if (currentMode === 'dnssec') {
+      if (proto==='DNS' && dsValid==='no') {
+        badgeClass='badge-drop'; verdict='BOGUS / SERVFAIL (DNSSEC FAIL)'; summary='Missing or invalid DS record breaks the DNSSEC chain of trust!';
+        steps=`Resolver check (dig +dnssec): Parent DS hash != Child DNSKEY -> Rejected as BOGUS.`;
+      } else if (proto==='TCP' && dport===443) {
+        badgeClass='badge-allow'; verdict='TLS 1.3 VERIFIED'; summary='CA certificate chain &amp; encrypted channel valid.';
+        steps=`TLS Check: Certificate signed by trusted CA; Confidentiality &amp; Integrity active on port 443.`;
+      } else {
+        badgeClass='badge-allow'; verdict='TRUST VALID / N/A'; summary=`DS Valid=${dsValid}; trust verified for current check.`;
+        steps=`Protocol=${proto}, dport=${dport}, DNSSEC DS=${dsValid}.`;
+      }
+      note = `<strong>Faculty Takeaway:</strong> DNSSEC uses DS and NSEC/RRSIG records to guarantee DNS integrity, while TLS protects web confidentiality via CA certificates.`;
+    }
+    document.getElementById('verdictBox').innerHTML = `<span class="verdict-badge ${badgeClass}">${verdict}</span><div>${summary}</div>`;
+    document.getElementById('traceSteps').textContent = steps;
+    document.getElementById('pedagogyNote').innerHTML = note;
+  }
+  loadPreset('syn');
+</script>
+</body>
+</html>
